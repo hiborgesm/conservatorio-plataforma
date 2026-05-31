@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>UniConnect - Dashboard</title>
+ <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="/css/style.css">
+ <link rel="stylesheet" href="/css/dashboard.css">
+ <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+ <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+ <aside class="sidebar" id="sidebar"><!-- sidebar content --></aside>
+ <main class="main-content" id="mainContent">
+ <header class="top-header"><!-- header --></header>
+ <div class="tab-content"><!-- tabs --></div>
+ </main>
+ <script src="https://uniconnect-api.onrender.com/socket.io/socket.io.js"></script>
+ <script src="/js/auth.js"></script>
+ <script src="/js/dashboard.js"></script>
+ <script src="/js/calendar.js"></script>
+ <script src="/js/grades.js"></script>
+ <script src="/js/chat.js"></script>
+ <script src="/js/socket.js"></script>
+</body>
+</html>

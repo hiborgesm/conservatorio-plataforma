@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>UniConnect - Acceso Institucional</title>
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+ <style>
+ :root {
+ --terracota: #C4734F;
+ --terracota-oscuro: #A0523D;
+ --dorado: #C9A96E;
+ --verde-olivo: #6B7055;
+ --crema: #F5F0E8;
+ --marron-oscuro: #4A3728;
+ --texto: #2C1810;
+ --borde: #D4C5B9;
+ }
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+ body {
+ font-family: 'Inter', sans-serif;
+ background: linear-gradient(135deg, var(--crema) 0%, #E8D5C0 100%);
+ min-height: 100vh;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ position: relative;
+ overflow: hidden;
+ }
+ .login-container {
+ background: rgba(255, 255, 255, 0.95);
+ backdrop-filter: blur(10px);
+ border-radius: 24px;
+ padding: 60px 50px;
+ width: 450px;
+ box-shadow: 0 20px 60px rgba(74, 55, 40, 0.15);
+ position: relative;
+ z-index: 1;
+ }
+ h1 { font-family: 'Playfair Display', serif; color: var(--marron-oscuro); font-size: 32px; margin-bottom: 8px; }
+ .subtitle { color: var(--terracota); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
+ input { width: 100%; padding: 16px 20px; border: 2px solid var(--borde); border-radius: 12px; font-size: 16px; margin-bottom: 24px; }
+ button { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--terracota), var(--terracota-oscuro)); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; }
+ @media (max-width: 500px) { .login-container { width: 90%; padding: 40px 30px; } }
+ </style>
+</head>
+<body>
+ <div class="login-container">
+ <div class="logo-area">
+ <div class="logo-icon">🎓</div>
+ <h1>UniConnect</h1>
+ <p class="subtitle">Plataforma Institucional</p>
+ </div>
+ <form id="loginForm">
+ <input type="text" id="institutionalId" placeholder="ID Institucional o Correo" required>
+ <input type="password" id="password" placeholder="Contraseña" required>
+ <button type="submit">Ingresar a la Plataforma</button>
+ </form>
+ </div>
+ <script>
+ const API_URL = window.location.hostname === 'localhost' ? 'http://localhost:3000' : 'https://api.tudominio.com';
+ async function handleLogin(e) {
+ e.preventDefault();
+ const response = await fetch(API_URL + '/api/auth/login', {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json' },
+ body: JSON.stringify({ institutionalId: document.getElementById('institutionalId').value, password: document.getElementById('password').value })
+ });
+ const data = await response.json();
+ if (response.ok) {
+ localStorage.setItem('token', data.token);
+ localStorage.setItem('user', JSON.stringify(data.user));
+ window.location.href = '/dashboard.html';
+ }
+ }
+ document.getElementById('loginForm').addEventListener('submit', handleLogin);
+ if (localStorage.getItem('token')) window.location.href = '/dashboard.html';
+ </script>
+</body>
+</html>

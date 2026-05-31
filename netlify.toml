@@ -1,0 +1,11 @@
+﻿[build]
+ publish = "public"
+ command = "echo 'Frontend ready'"
+[[redirects]]
+ from = "/api/*"
+ to = "https://uniconnect-api.onrender.com/api/:splat"
+ status = 200
+[[redirects]]
+ from = "/socket.io/*"
+ to = "https://uniconnect-api.onrender.com/socket.io/:splat"
+ status = 200
