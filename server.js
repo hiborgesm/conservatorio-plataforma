@@ -134,6 +134,21 @@ const isTeacher = (req, res, next) => {
 };
 
 // ===== AUTENTICACIÓN =====
+app.post('/api/auth/register', async (req, res) => {
+  try {
+    const { institutionalId, email, password, firstName, lastName, role } = req.body;
+    const existing = await User.findOne({ $or: [{ institutionalId }, { email }] });
+    if (existing) return res.status(400).json({ error: 'El usuario ya existe' });
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
+    const user = new User({ institutionalId, email, password: hashedPassword, firstName, lastName, role: role || 'student' });
+    await user.save();
+    res.status(201).json({ message: 'Usuario creado', id: user._id });
+  } catch (error) {
+    res.status(500).json({ error: 'Error al registrar' });
+  }
+});
+
 app.post('/api/auth/login', async (req, res) => {
   try {
     const { institutionalId, password } = req.body;

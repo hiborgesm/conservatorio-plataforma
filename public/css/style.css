@@ -1,11 +1,38 @@
-﻿/* style.css - Estilos base */
+﻿/* style.css - Conservatorio P'urhépecha */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
 :root {
- --terracota: #C4734F; --terracota-oscuro: #A0523D;
- --dorado: #C9A96E; --verde-olivo: #6B7055;
- --crema: #F5F0E8; --marron-oscuro: #4A3728;
- --texto: #2C1810; --borde: #D4C5B9;
- --bg: #F5F0E8; --surface: #FFFFFF; --card: #FFFFFF;
- --accent1: #C4734F; --accent2: #A0523D; --muted: #7A6B5E;
+  --bg:       #0a0f0a;
+  --surface:  #101810;
+  --card:     #141f14;
+  --accent1:  #5a9e6f;
+  --accent2:  #7cbd8f;
+  --text:     #edf2ee;
+  --muted:    #7a8f7c;
+  --border:   rgba(90,158,111,0.22);
+  --glow:     rgba(90,158,111,0.10);
+  --danger:   #c44545;
+  --warning:  #c9a96e;
 }
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--texto); }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+}
+
+a { color: var(--accent1); text-decoration: none; }
+a:hover { color: var(--accent2); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
